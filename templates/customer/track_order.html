@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+    <div class="mb-10">
+        <a href="{{ url_for('orders.customer_dashboard') }}"
+            class="text-accent-cyan hover:text-cyan-300 font-black mb-8 inline-flex items-center gap-3 transition-all uppercase tracking-widest text-xs group">
+            <i class="fa-solid fa-chevron-left group-hover:-translate-x-1 transition-transform"></i> Back to Dashboard
+        </a>
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div>
+                <h1 class="text-4xl md:text-5xl font-black text-white tracking-tighter">Order #{{ order.id }}
+                </h1>
+                <p class="text-gray-500 font-bold mt-2 uppercase tracking-[0.2em] text-xs">Pickup Date: {{
+                    order.pickup_date.strftime('%Y-%m-%d') }}</p>
+            </div>
+            <div
+                class="glass-card px-8 py-4 rounded-2xl border-white/5 flex flex-col items-center md:items-end group overflow-hidden">
+                <div class="radial-glow opacity-20"></div>
+                <span
+                    class="text-[10px] font-black text-gray-500 uppercase tracking-widest mb-1 relative z-10">Estimated
+                    Delivery</span>
+                <span class="text-xl font-black text-accent-cyan tracking-tight relative z-10">{{
+                    order.delivery_date.strftime('%b %d') if
+                    order.delivery_date else 'Pending' }}</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="glass-card rounded-[2.5rem] shadow-2xl border-white/5 overflow-hidden animate-[fadeIn_0.8s_ease-out]">
+        <!-- Status Header -->
+        <div
+            class="bg-gradient-to-r from-brand-600 via-brand-500 to-accent-purple text-white p-12 text-center relative overflow-hidden">
+            <div class="absolute inset-0 bg-black/20 mix-blend-overlay"></div>
+            <div
+                class="absolute inset-0 bg-[linear-gradient(rgba(18,16,26,0)_50%,rgba(0,0,0,0.25)_50%),linear-gradient(90deg,rgba(255,0,0,0.06),rgba(0,255,0,0.02),rgba(0,0,118,0.06))] bg-[length:100%_2px,3px_100%] pointer-events-none opacity-20">
+            </div>
+
+            <div class="relative z-10 animate-[glow_2s_ease-in-out_infinite_alternate]">
+                <div
+                    class="inline-block px-5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-[10px] font-black uppercase tracking-[0.3em] mb-6 shadow-[0_0_15px_rgba(255,255,255,0.1)]">
+                    Current Status
+                </div>
+                <h2 class="text-5xl md:text-6xl font-black mb-3 tracking-tighter drop-shadow-[0_0_15px_rgba(123,63,228,0.5)]"
+                    id="current-status">{{ order.status }}
+                </h2>
+                <p class="text-white/70 font-bold text-sm uppercase tracking-widest italic">Real-time tracking active
+                </p>
+            </div>
+        </div>
+
+        <!-- Timeline -->
+        <div class="p-8 md:p-14 relative bg-white/[0.01]">
+            <div class="radial-glow opacity-10"></div>
+            <div class="relative pl-6 md:pl-12 border-l-2 border-white/5 space-y-12 relative z-10"
+                id="tracking-timeline">
+                {% for event in history %}
+                <div class="relative group animate-[slideUp_0.5s_ease-out]">
+                    <!-- Dot -->
+                    <div
+                        class="absolute -left-[35px] md:-left-[59px] top-1 w-10 h-10 rounded-xl border border-white/10 
+                        {% if loop.last %} bg-brand-500 shadow-[0_0_20px_rgba(123,63,228,0.4)] border-brand-400 scale-110 {% else %} bg-dark-card border-white/5 {% endif %} flex items-center justify-center transition-all duration-300 group-hover:scale-110 z-20">
+                        {% if loop.last %}
+                        <i class="fa-solid fa-satellite-dish text-white text-xs animate-pulse"></i>
+                        {% else %}
+                        <i class="fa-solid fa-circle text-[6px] text-gray-700"></i>
+                        {% endif %}
+                    </div>
+
+                    <div
+                        class="glass-card p-6 md:p-8 rounded-[2rem] border-white/5 hover:border-brand-500/30 transition-all duration-500 hover:bg-white/[0.03]">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+                            <h4
+                                class="text-xl font-black text-white group-hover:text-brand-400 transition-colors uppercase tracking-tight">
+                                {{
+                                event.status }}</h4>
+                            <span
+                                class="text-[10px] font-black text-gray-500 bg-white/5 border border-white/10 px-4 py-1.5 rounded-full uppercase tracking-widest">
+                                <i class="fa-regular fa-clock text-accent-cyan mr-2"></i> {{
+                                event.timestamp.strftime('%I:%M %p // %b %d')
+                                }}
+                            </span>
+                        </div>
+
+                        {% if event.notes %}
+                        <div
+                            class="text-gray-400 bg-black/40 p-5 rounded-2xl text-xs font-medium border border-white/5 mt-4 leading-relaxed font-mono italic">
+                            <span class="text-brand-500 mr-2 font-black">></span> {{ event.notes }}
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.2/socket.io.min.js"></script>
+<script src="{{ url_for('static', filename='js/order-tracking.js') }}"></script>
+<script>
+    if (typeof startTracking === 'function') {
+        startTracking('{{ order.id }}');
+    }
+</script>
+{% endblock %}

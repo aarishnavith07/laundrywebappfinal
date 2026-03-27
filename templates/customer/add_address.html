@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-xl mx-auto py-12 px-4 relative min-h-[80vh] flex items-center justify-center">
+    <!-- Background Decoration -->
+    <div
+        class="absolute top-[20%] left-[-10%] w-[300px] h-[300px] bg-brand-600/10 rounded-full blur-[80px] animate-pulse">
+    </div>
+    <div class="absolute bottom-[20%] right-[-10%] w-[300px] h-[300px] bg-accent-cyan/10 rounded-full blur-[80px] animate-pulse"
+        style="animation-delay: 2s"></div>
+
+    <div
+        class="w-full glass-card rounded-[2.5rem] border-white/5 overflow-hidden relative z-10 animate-[slideUp_0.6s_ease-out]">
+        <div class="radial-glow opacity-30"></div>
+
+        <div class="px-8 py-8 border-b border-white/5 bg-white/[0.02]">
+            <div class="flex items-center gap-4">
+                <div
+                    class="w-12 h-12 rounded-2xl bg-brand-500/20 flex items-center justify-center text-brand-400 border border-brand-500/20">
+                    <i class="fa-solid fa-map-location-dot text-xl"></i>
+                </div>
+                <div>
+                    <h2 class="text-2xl font-black text-white tracking-tight">Add New Address</h2>
+                    <p class="text-gray-500 text-[10px] font-black uppercase tracking-widest mt-1">Delivery & Pickup
+                        Logistics</p>
+                </div>
+            </div>
+        </div>
+
+        <form method="POST" action="{{ url_for('orders.add_address') }}" class="p-8 space-y-6">
+            <div class="space-y-2">
+                <label class="block text-[10px] font-black text-gray-500 uppercase tracking-[0.2em] ml-2">Address
+                    Line</label>
+                <div class="relative group">
+                    <div
+                        class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-600 group-focus-within:text-brand-400 transition-colors">
+                        <i class="fa-solid fa-house text-sm"></i>
+                    </div>
+                    <input type="text" name="address_line"
+                        class="w-full bg-white/5 border border-white/10 rounded-2xl py-4 pl-12 pr-4 text-white font-bold placeholder-gray-600 focus:outline-none focus:border-brand-500/50 focus:ring-2 focus:ring-brand-500/10 transition-all"
+                        required placeholder="123 Main St, Apt 4B">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+                <div class="space-y-2">
+                    <label
+                        class="block text-[10px] font-black text-gray-500 uppercase tracking-[0.2em] ml-2">City</label>
+                    <input type="text" name="city"
+                        class="w-full bg-white/5 border border-white/10 rounded-2xl py-4 px-5 text-white font-bold placeholder-gray-600 focus:outline-none focus:border-brand-500/50 focus:ring-2 focus:ring-brand-500/10 transition-all"
+                        required placeholder="New York">
+                </div>
+                <div class="space-y-2">
+                    <label
+                        class="block text-[10px] font-black text-gray-500 uppercase tracking-[0.2em] ml-2">State</label>
+                    <input type="text" name="state"
+                        class="w-full bg-white/5 border border-white/10 rounded-2xl py-4 px-5 text-white font-bold placeholder-gray-600 focus:outline-none focus:border-brand-500/50 focus:ring-2 focus:ring-brand-500/10 transition-all"
+                        required placeholder="NY">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+                <div class="space-y-2">
+                    <label class="block text-[10px] font-black text-gray-500 uppercase tracking-[0.2em] ml-2">Zip
+                        Code</label>
+                    <input type="text" name="zip_code"
+                        class="w-full bg-white/5 border border-white/10 rounded-2xl py-4 px-5 text-white font-bold placeholder-gray-600 focus:outline-none focus:border-brand-500/50 focus:ring-2 focus:ring-brand-500/10 transition-all"
+                        required placeholder="10001">
+                </div>
+                <div class="flex items-end pb-1 px-4">
+                    <label class="relative flex items-center cursor-pointer group">
+                        <input type="checkbox" name="is_default" class="sr-only peer">
+                        <div
+                            class="w-11 h-6 bg-white/5 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-gray-600 after:border-gray-500 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500/20 peer-checked:after:bg-emerald-400">
+                        </div>
+                        <span
+                            class="ml-3 text-[10px] font-black text-gray-500 uppercase tracking-widest group-hover:text-gray-400 transition-colors">Set
+                            as Default</span>
+                    </label>
+                </div>
+            </div>
+
+            <input type="hidden" name="next"
+                value="{{ request.args.get('next') or url_for('orders.customer_dashboard') }}">
+
+            <div class="pt-4 flex gap-4">
+                <a href="{{ request.referrer or url_for('orders.customer_dashboard') }}"
+                    class="flex-1 py-4 px-6 rounded-2xl border border-white/5 text-center text-gray-500 hover:text-white hover:bg-white/5 font-black text-[10px] uppercase tracking-widest transition-all">
+                    Cancel
+                </a>
+                <button type="submit"
+                    class="flex-1 py-4 px-6 bg-gradient-to-r from-brand-600 to-brand-500 text-white rounded-2xl font-black text-[10px] uppercase tracking-widest shadow-[0_0_20px_rgba(123,63,228,0.3)] hover:shadow-[0_0_30px_rgba(123,63,228,0.5)] hover:-translate-y-1 active:translate-y-0 transition-all duration-300">
+                    Save Address
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

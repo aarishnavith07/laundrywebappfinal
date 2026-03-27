@@ -1,0 +1,439 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center mb-10">
+        <div>
+            <h1 class="text-4xl font-black text-white tracking-tight">Provider Dashboard</h1>
+            <p class="text-gray-400 mt-1 font-medium italic">Operational oversight and business analytics</p>
+        </div>
+        <a href="{{ url_for('orders.manage_services') }}"
+            class="btn-purple-glow text-white px-6 py-3 rounded-xl font-bold transition-all flex items-center gap-2">
+            <i class="fa-solid fa-list-check text-accent-cyan"></i>
+            <span>Manage Services</span>
+        </a>
+    </div>
+
+    <!-- Analytics Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-10">
+        <!-- Total Orders -->
+        <div
+            class="glass-card rounded-3xl p-6 group relative overflow-hidden transition-all duration-300 hover:-translate-y-2 border-white/5">
+            <div class="radial-glow opacity-50"></div>
+            <div class="flex items-center gap-5 relative z-10">
+                <div
+                    class="w-14 h-14 rounded-2xl bg-brand-500/20 border border-brand-500/30 text-brand-400 flex items-center justify-center text-2xl shadow-[0_0_15px_rgba(123,63,228,0.2)] group-hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+                <div>
+                    <p class="text-[10px] font-bold text-gray-500 uppercase tracking-[0.2em] mb-1">Total Orders</p>
+                    <h3 class="text-3xl font-black text-white tracking-tight">{{ analytics.total }}</h3>
+                </div>
+            </div>
+            <div
+                class="absolute -bottom-4 -right-4 text-brand-500/5 text-7xl font-black group-hover:text-brand-500/10 transition-colors">
+                OS</div>
+        </div>
+
+        <!-- Pending -->
+        <div
+            class="glass-card rounded-3xl p-6 group relative overflow-hidden transition-all duration-300 hover:-translate-y-2 border-white/5">
+            <div class="radial-glow opacity-30"></div>
+            <div class="flex items-center gap-5 relative z-10">
+                <div
+                    class="w-14 h-14 rounded-2xl bg-amber-500/20 border border-amber-500/30 text-amber-400 flex items-center justify-center text-2xl shadow-[0_0_15px_rgba(245,158,11,0.2)] group-hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-hourglass-half"></i>
+                </div>
+                <div>
+                    <p class="text-[10px] font-bold text-gray-500 uppercase tracking-[0.2em] mb-1">Pending Orders</p>
+                    <h3 class="text-3xl font-black text-white tracking-tight">{{ analytics.pending }}</h3>
+                </div>
+            </div>
+            <div
+                class="absolute -bottom-4 -right-4 text-amber-500/5 text-7xl font-black group-hover:text-amber-500/10 transition-colors">
+                WAIT</div>
+        </div>
+
+        <!-- Completed -->
+        <div
+            class="glass-card rounded-3xl p-6 group relative overflow-hidden transition-all duration-300 hover:-translate-y-2 border-white/5">
+            <div class="radial-glow opacity-30"></div>
+            <div class="flex items-center gap-5 relative z-10">
+                <div
+                    class="w-14 h-14 rounded-2xl bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 flex items-center justify-center text-2xl shadow-[0_0_15px_rgba(16,185,129,0.2)] group-hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <div>
+                    <p class="text-[10px] font-bold text-gray-500 uppercase tracking-[0.2em] mb-1">Completed Orders</p>
+                    <h3 class="text-3xl font-black text-white tracking-tight">{{ analytics.completed }}</h3>
+                </div>
+            </div>
+            <div
+                class="absolute -bottom-4 -right-4 text-emerald-500/5 text-7xl font-black group-hover:text-emerald-500/10 transition-colors">
+                OK</div>
+        </div>
+
+        <!-- Revenue -->
+        <div
+            class="glass-card rounded-3xl p-6 group relative overflow-hidden transition-all duration-300 hover:-translate-y-2 border-white/5">
+            <div class="radial-glow opacity-50"></div>
+            <div class="flex items-center gap-5 relative z-10">
+                <div
+                    class="w-14 h-14 rounded-2xl bg-accent-cyan/20 border border-accent-cyan/30 text-accent-cyan flex items-center justify-center text-2xl shadow-[0_0_15px_rgba(255,255,255,0.2)] group-hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-microchip"></i>
+                </div>
+                <div>
+                    <p class="text-[10px] font-bold text-gray-500 uppercase tracking-[0.2em] mb-1">Total Revenue</p>
+                    <h3 class="text-3xl font-black text-white tracking-tight">${{ "%.2f"|format(analytics.revenue) }}
+                    </h3>
+                </div>
+            </div>
+            <div
+                class="absolute -bottom-4 -right-4 text-accent-cyan/5 text-7xl font-black group-hover:text-accent-cyan/10 transition-colors">
+                $$</div>
+        </div>
+    </div>
+
+    <!-- Analytics Chart -->
+    <div class="mb-10 grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div class="lg:col-span-2 glass-card rounded-[2.5rem] p-8 border-white/5 relative overflow-hidden">
+            <div class="radial-glow opacity-30"></div>
+            <div class="flex justify-between items-center mb-8 relative z-10">
+                <div>
+                    <h3 class="font-bold text-xl text-white tracking-tight">Order Trends</h3>
+                    <p class="text-xs text-gray-500 font-medium">Activity overview over the last 7 days</p>
+                </div>
+                <div class="flex gap-2">
+                    <span
+                        class="text-[10px] font-black px-3 py-1 bg-brand-500/10 text-brand-400 border border-brand-500/20 rounded-lg uppercase tracking-widest">Order
+                        Volume</span>
+                </div>
+            </div>
+            <div class="relative h-72 w-full z-10">
+                <canvas id="ordersChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Revenue Chart -->
+        <div
+            class="glass-card rounded-[2.5rem] p-8 border-white/5 flex flex-col justify-between relative overflow-hidden">
+            <div class="radial-glow opacity-20"></div>
+            <div class="flex justify-between items-center mb-6 relative z-10">
+                <div>
+                    <h3 class="font-bold text-xl text-white tracking-tight">Revenue Analysis</h3>
+                    <p class="text-xs text-gray-500 font-medium">Income growth report</p>
+                </div>
+                <div
+                    class="w-10 h-10 rounded-full bg-accent-cyan/10 border border-accent-cyan/30 flex items-center justify-center text-accent-cyan shadow-[0_0_10px_rgba(255,255,255,0.1)]">
+                    <i class="fa-solid fa-chart-line"></i>
+                </div>
+            </div>
+            <div class="relative h-56 w-full z-10">
+                <canvas id="revenueChart"></canvas>
+            </div>
+            <div class="mt-6 flex items-center justify-between text-sm relative z-10">
+                <span class="text-gray-500 font-bold uppercase text-[10px] tracking-widest">Total Earnings</span>
+                <span class="font-black text-white text-2xl tracking-tighter shadow-brand-500/20">${{
+                    "%.2f"|format(analytics.revenue) }}</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Orders -->
+    <div class="glass-card rounded-[2.5rem] border-white/5 overflow-hidden relative">
+        <div class="radial-glow opacity-10"></div>
+        <div class="px-10 py-8 border-b border-white/5 flex justify-between items-center bg-white/[0.02] relative z-10">
+            <div>
+                <h3 class="font-bold text-xl text-white tracking-tight uppercase text-xs">Recent Orders
+                </h3>
+                <p class="text-xs text-gray-500 mt-1 font-medium">Manage your incoming orders and status updates</p>
+            </div>
+            <button
+                class="text-[10px] font-black text-accent-cyan hover:text-cyan-300 uppercase tracking-widest border-b border-accent-cyan/30 pb-0.5 transition-all">Export
+                Orders</button>
+        </div>
+        <div class="overflow-x-auto relative z-10">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr
+                        class="bg-white/[0.03] text-gray-500 text-[10px] uppercase tracking-[0.2em] font-black border-b border-white/5">
+                        <th class="px-10 py-5">Order ID</th>
+                        <th class="px-6 py-5">Customer</th>
+                        <th class="px-6 py-5">Date</th>
+                        <th class="px-6 py-5">Amount</th>
+                        <th class="px-6 py-5">Status</th>
+                        <th class="px-6 py-5 text-right">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-white/5">
+                    {% for order in orders %}
+                    <tr class="hover:bg-brand-500/[0.03] transition-all duration-300 group">
+                        <td class="px-10 py-6">
+                            <span
+                                class="font-black text-accent-cyan bg-accent-cyan/10 border border-accent-cyan/20 px-3 py-1.5 rounded-lg text-xs">#{{
+                                order.id }}</span>
+                        </td>
+                        <td class="px-6 py-6">
+                            <div class="flex items-center gap-3">
+                                <div
+                                    class="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-white font-bold text-xs group-hover:border-accent-cyan/30 transition-colors">
+                                    {{ order.customer.name[0] | upper }}
+                                </div>
+                                <span class="font-bold text-gray-300 group-hover:text-white transition-colors">{{
+                                    order.customer.name }}</span>
+                            </div>
+                        </td>
+                        <td class="px-6 py-6 text-sm text-gray-500 font-medium">
+                            {{ order.created_at.strftime('%m/%d %H:%M') if order.created_at else '---' }}
+                        </td>
+                        <td class="px-6 py-6 font-black text-white text-lg">
+                            ${{ "%.2f"|format(order.total_amount) }}
+                        </td>
+                        <td class="px-6 py-6" colspan="2"> {# Combined Status and Actions into one cell #}
+                            <div class="flex flex-col gap-4">
+                                <!-- Status Update Form -->
+                                <form action="{{ url_for('orders.update_order_status', order_id=order.id) }}"
+                                    method="POST" class="flex items-center gap-2">
+                                    <div class="relative flex-1">
+                                        <select name="status"
+                                            class="appearance-none w-full text-[10px] font-bold uppercase tracking-widest border border-white/10 rounded-xl px-4 py-2.5 bg-dark-card text-gray-300 hover:text-white hover:border-brand-500/50 focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all cursor-pointer pr-8">
+                                            <option value="Order Placed" class="bg-dark-card text-white" {{ 'selected'
+                                                if order.status=='Order Placed' }}>Pending</option>
+                                            <option value="Pickup Scheduled" class="bg-dark-card text-white"
+                                                {{ 'selected' if order.status=='Pickup Scheduled' }}>Accept</option>
+                                            <option value="Rejected" class="bg-dark-card text-white" {{ 'selected' if
+                                                order.status=='Rejected' }}>Reject</option>
+                                            <option value="In Process" class="bg-dark-card text-white" {{ 'selected' if
+                                                order.status=='In Process' }}>In Process</option>
+                                            <option value="Ready for Delivery" class="bg-dark-card text-white"
+                                                {{ 'selected' if order.status=='Ready for Delivery' }}>Ready</option>
+                                            <option value="Delivered" class="bg-dark-card text-white" {{ 'selected' if
+                                                order.status=='Delivered' }}>Delivered</option>
+                                            <option value="Completed" class="bg-dark-card text-white" {{ 'selected' if
+                                                order.status=='Completed' }}>Complete</option>
+                                        </select>
+                                        <div
+                                            class="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-gray-600 text-[8px]">
+                                            <i class="fa-solid fa-chevron-down"></i>
+                                        </div>
+                                    </div>
+                                    <button type="submit"
+                                        class="w-10 h-10 flex items-center justify-center text-accent-cyan bg-accent-cyan/10 border border-accent-cyan/20 rounded-xl hover:bg-accent-cyan hover:text-white transition-all shadow-inner"
+                                        title="Update Status">
+                                        <i class="fa-solid fa-rotate"></i>
+                                    </button>
+                                </form>
+
+                                <!-- Delivery Schedule Form -->
+                                <div class="p-3 rounded-2xl bg-white/[0.02] border border-white/5 space-y-3">
+                                    <div class="flex items-center gap-2">
+                                        <i class="fa-solid fa-clock-rotate-left text-brand-400 text-[10px]"></i>
+                                        <span
+                                            class="text-[10px] font-black text-gray-400 uppercase tracking-widest">Schedule
+                                            Delivery</span>
+                                    </div>
+
+                                    <form action="{{ url_for('orders.update_delivery_schedule', order_id=order.id) }}"
+                                        method="POST" class="flex flex-col gap-2">
+                                        <div class="flex gap-2">
+                                            <input type="date" name="delivery_date"
+                                                value="{{ order.delivery_date.strftime('%Y-%m-%d') if order.delivery_date else '' }}"
+                                                class="flex-1 text-[10px] font-bold bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-white focus:border-brand-500 transition-all cursor-pointer">
+
+                                            <select name="delivery_time_slot"
+                                                class="flex-1 appearance-none text-[10px] font-bold bg-dark-card border border-white/10 rounded-xl px-3 py-2 text-white focus:border-brand-500 transition-all cursor-pointer">
+                                                <option value="" disabled selected class="bg-dark-card text-white">Slot
+                                                </option>
+                                                <option value="09:00-11:00" class="bg-dark-card text-white"
+                                                    {{ 'selected' if order.delivery_time_slot=='09:00-11:00' }}>
+                                                    09:00-11:00</option>
+                                                <option value="12:00-14:00" class="bg-dark-card text-white"
+                                                    {{ 'selected' if order.delivery_time_slot=='12:00-14:00' }}>
+                                                    12:00-14:00</option>
+                                                <option value="16:00-18:00" class="bg-dark-card text-white"
+                                                    {{ 'selected' if order.delivery_time_slot=='16:00-18:00' }}>
+                                                    16:00-18:00</option>
+                                                <option value="19:00-21:00" class="bg-dark-card text-white"
+                                                    {{ 'selected' if order.delivery_time_slot=='19:00-21:00' }}>
+                                                    19:00-21:00</option>
+                                            </select>
+                                        </div>
+                                        <button type="submit"
+                                            class="w-full py-2 bg-brand-500/10 hover:bg-brand-500 text-brand-400 hover:text-white text-[10px] font-black uppercase tracking-widest rounded-xl border border-brand-500/20 transition-all">
+                                            Update Logistics
+                                        </button>
+                                    </form>
+
+                                    {% if order.delivery_date %}
+                                    <div
+                                        class="pt-1 flex items-center justify-between text-[9px] font-black uppercase tracking-wider text-accent-cyan">
+                                        <span>EST. {{ order.delivery_date.strftime('%b %d') }}</span>
+                                        <span>{{ order.delivery_time_slot or 'Anytime' }}</span>
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+
+                    <!-- Presentation Rows -->
+                    {% if orders|length < 5 %} <tr
+                        class="hover:bg-white/[0.02] transition-colors duration-200 group opacity-40">
+                        <td class="px-10 py-6"><span
+                                class="font-black text-gray-500 bg-white/5 border border-white/10 px-3 py-1.5 rounded-lg text-xs">#1024</span>
+                        </td>
+                        <td class="px-6 py-6">
+                            <div class="flex items-center gap-3">
+                                <div
+                                    class="w-9 h-9 rounded-xl bg-white/5 border border-white/5 flex items-center justify-center text-gray-500 font-bold text-xs">
+                                    J</div>
+                                <span class="font-bold text-gray-500">James Wilson</span>
+                            </div>
+                        </td>
+                        <td class="px-6 py-6 text-sm text-gray-600">02.16 // 14:30</td>
+                        <td class="px-6 py-6 font-black text-gray-500">$45.00</td>
+                        <td class="px-6 py-6">
+                            <span
+                                class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest bg-emerald-500/5 text-emerald-500/50 border border-emerald-500/10">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500/40"></span>
+                                Completed
+                            </span>
+                        </td>
+                        <td
+                            class="px-6 py-6 text-right text-[10px] font-black text-gray-700 uppercase tracking-[0.2em] italic">
+                            Archive Data</td>
+                        </tr>
+                        {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        Chart.defaults.color = '#64748b';
+        Chart.defaults.font.family = "'Plus Jakarta Sans', sans-serif";
+        Chart.defaults.font.size = 11;
+
+        const ctx = document.getElementById('ordersChart').getContext('2d');
+
+        // Cyberpunk Gradients
+        const gradient = ctx.createLinearGradient(0, 0, 0, 300);
+        gradient.addColorStop(0, 'rgba(123, 63, 228, 0.4)'); // Purple
+        gradient.addColorStop(1, 'rgba(123, 63, 228, 0)');
+
+        const ordersChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: {{ analytics.chart_labels | tojson }},
+        datasets: [{
+            label: 'Order Volume',
+            data: {{ analytics.chart_data | tojson }},
+        borderColor: '#7B3FE4', // Neon Purple
+        backgroundColor: gradient,
+        borderWidth: 4,
+        pointBackgroundColor: '#0B0B12',
+        pointBorderColor: '#7B3FE4',
+        pointBorderWidth: 3,
+        pointRadius: 6,
+        pointHoverRadius: 9,
+        pointHoverBackgroundColor: '#7B3FE4',
+        pointHoverBorderColor: '#fff',
+        pointHoverBorderWidth: 4,
+        tension: 0.45,
+        fill: true
+                }]
+            },
+        options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: { display: false },
+            tooltip: {
+                backgroundColor: 'rgba(11, 11, 18, 0.95)',
+                titleColor: '#fff',
+                bodyColor: '#7B3FE4',
+                padding: 16,
+                borderColor: 'rgba(123, 63, 228, 0.3)',
+                borderWidth: 1,
+                cornerRadius: 12,
+                displayColors: false,
+                titleFont: { size: 12, weight: 'bold' },
+                bodyFont: { size: 14, weight: '900' }
+            }
+        },
+        scales: {
+            y: {
+                beginAtZero: true,
+                grid: {
+                    color: 'rgba(255, 255, 255, 0.03)',
+                    drawBorder: false
+                },
+                ticks: { stepSize: 1 }
+            },
+            x: {
+                grid: { display: false }
+            }
+        }
+    }
+        });
+
+    // REVENUE CHART (CYAN NEON)
+    const ctxRevenue = document.getElementById('revenueChart').getContext('2d');
+
+    const gradientRevenue = ctxRevenue.createLinearGradient(0, 0, 0, 200);
+    gradientRevenue.addColorStop(0, 'rgba(255, 255, 255, 0.3)'); // White Glow
+    gradientRevenue.addColorStop(1, 'rgba(255, 255, 255, 0)');
+
+    const revenueChart = new Chart(ctxRevenue, {
+        type: 'line',
+        data: {
+            labels: {{ analytics.chart_labels | tojson }},
+    datasets: [{
+        label: 'Net Credit',
+        data: {{ analytics.revenue_chart_data | tojson }},
+        borderColor: '#FFFFFF', // White Glow
+        backgroundColor: gradientRevenue,
+        borderWidth: 4,
+        pointBackgroundColor: '#0B0B12',
+        pointBorderColor: '#FFFFFF',
+        pointBorderWidth: 2,
+        pointRadius: 0, // Hidden for cleaner look
+        pointHoverRadius: 6,
+        tension: 0.4,
+        fill: true
+                }]
+            },
+    options: {
+        responsive: true,
+            maintainAspectRatio: false,
+                plugins: {
+            legend: { display: false },
+            tooltip: {
+                backgroundColor: 'rgba(11, 11, 18, 0.95)',
+                    borderColor: 'rgba(255, 255, 255, 0.3)',
+                        borderWidth: 1,
+                            padding: 12,
+                                callbacks: {
+                    label: (context) => ' REVENUE: $' + context.parsed.y
+                },
+                displayColors: false,
+                    cornerRadius: 8
+            }
+        },
+        scales: {
+            y: { display: false },
+            x: {
+                grid: { display: false },
+                ticks: { font: { size: 9 }, color: '#475569' }
+            }
+        }
+    }
+        });
+    });
+</script>
+{% endblock %}

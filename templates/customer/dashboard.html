@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row justify-between items-center mb-12">
+        <div class="text-center md:text-left mb-6 md:mb-0">
+            <h1 class="text-4xl font-extrabold text-white tracking-tight">Vitals & Orders</h1>
+            <p class="text-gray-300 mt-2 font-medium tracking-wide">Real-time telemetry for your active processing</p>
+        </div>
+        <a href="{{ url_for('orders.create_order') }}"
+            class="btn-purple-glow text-white px-8 py-3.5 rounded-2xl font-bold transition-all duration-300 flex items-center gap-3 transform hover:-translate-y-1">
+            <div
+                class="w-6 h-6 bg-white/20 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
+                <i class="fa-solid fa-plus text-xs"></i>
+            </div>
+            Initialize New Task
+        </a>
+    </div>
+
+    {% if orders %}
+    <div class="space-y-8">
+        {% for order in orders %}
+        <div
+            class="glass-card rounded-3xl p-8 hover:-translate-y-1 transition-all duration-300 group border-white/5 relative overflow-hidden">
+            <div class="radial-glow"></div>
+            <div
+                class="flex flex-col lg:flex-row justify-between lg:items-center gap-6 border-b border-white/5 pb-6 mb-6">
+                <div>
+                    <div class="flex items-center flex-wrap gap-4 mb-2">
+                        <span class="text-2xl font-bold text-white tracking-tight">Order ID #{{ order.id }}</span>
+                        {% set status_styles = {
+                        'pending': 'bg-amber-500/10 text-amber-400 border-amber-500/20
+                        shadow-[0_0_10px_rgba(245,158,11,0.1)]',
+                        'confirmed': 'bg-blue-500/10 text-blue-400 border-blue-500/20
+                        shadow-[0_0_10px_rgba(59,130,246,0.1)]',
+                        'pickup_scheduled': 'bg-indigo-500/10 text-indigo-400 border-indigo-500/20
+                        shadow-[0_0_10px_rgba(99,102,241,0.1)]',
+                        'in_progress': 'bg-purple-500/10 text-brand-400 border-purple-500/20
+                        shadow-[0_0_10px_rgba(168,85,247,0.1)]',
+                        'completed': 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20
+                        shadow-[0_0_10px_rgba(16,185,129,0.1)]',
+                        'cancelled': 'bg-red-500/10 text-red-400 border-red-500/20
+                        shadow-[0_0_10px_rgba(239,68,68,0.1)]'
+                        } %}
+                        <span
+                            class="px-4 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-[0.2em] border {{ status_styles.get(order.status, 'bg-gray-500/10 text-gray-400') }}">
+                            {{ order.status | replace('_', ' ') }}
+                        </span>
+                    </div>
+                    <p class="text-sm text-gray-400 font-medium flex items-center gap-2">
+                        <i class="fa-regular fa-clock text-accent-cyan opacity-70"></i>
+                        Timestamped: {{ order.created_at.strftime('%B %d, %Y') }}
+                    </p>
+                </div>
+                <div class="text-left lg:text-right">
+                    <p class="text-3xl font-black text-white tracking-tight">${{
+                        "%.2f"|format(order.total_amount) }}</p>
+                    <p class="text-[10px] font-bold text-gray-500 uppercase tracking-widest mt-1">{{
+                        order.payment_method }}
+                        • {{ order.payment_status }}</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-dark-muted rounded-2xl p-5 border border-white/5">
+                    <h4 class="text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-4">Network Node</h4>
+                    <div class="flex items-center gap-4">
+                        <div
+                            class="w-12 h-12 bg-white/5 rounded-xl border border-white/10 flex items-center justify-center text-accent-cyan text-xl">
+                            <i class="fa-solid fa-server"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-white text-lg">{{ order.provider.business_name }}</p>
+                            <p
+                                class="text-[10px] text-gray-400 font-bold uppercase tracking-wider bg-white/5 px-2 py-0.5 rounded inline-block mt-1">
+                                Sector: {{ order.provider.service_area }}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-dark-muted rounded-2xl p-5 border border-white/5">
+                    <h4 class="text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-4">Transmission Windows
+                    </h4>
+                    <div class="space-y-3">
+                        <div class="flex items-start gap-3">
+                            <div class="mt-0.5 text-accent-cyan"><i class="fa-solid fa-truck-pickup"></i></div>
+                            <div>
+                                <p class="text-[10px] text-gray-600 font-bold uppercase tracking-tighter">Pickup Uplink
+                                </p>
+                                <p class="text-sm font-semibold text-gray-300">{{ order.pickup_date.strftime('%b %d')
+                                    }} • {{ order.pickup_time_slot }}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="mt-0.5 text-brand-400"><i class="fa-solid fa-box-open"></i></div>
+                            <div>
+                                <p class="text-[10px] text-gray-600 font-bold uppercase tracking-tighter">Delivery
+                                    Estimate</p>
+                                <p class="text-sm font-semibold text-gray-300">{{ order.delivery_date.strftime('%b %d')
+                                    if order.delivery_date else 'CALCULATING...' }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-end justify-end">
+                    <a href="{{ url_for('tracking.track_order', order_id=order.id) }}"
+                        class="w-full md:w-auto bg-white/5 hover:bg-white/10 text-white border border-white/10 px-8 py-3 rounded-xl font-bold transition-all duration-300 text-center shadow-[0_0_15px_rgba(0,0,0,0.2)] hover:shadow-[0_0_20px_rgba(123,63,228,0.15)] flex items-center justify-center gap-2">
+                        <span>Order Status</span>
+                        <i class="fa-solid fa-satellite-dish text-xs text-accent-cyan"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center py-24 glass-card rounded-3xl border-dashed border-2 border-white/5">
+        <div class="radial-glow"></div>
+        <div
+            class="w-24 h-24 bg-brand-500/10 text-brand-400 rounded-full flex items-center justify-center mx-auto mb-6 text-4xl shadow-[0_0_30px_rgba(123,63,228,0.1)] animate-[float_6s_ease-in-out_infinite]">
+            <i class="fa-solid fa-basket-shopping"></i>
+        </div>
+        <h3 class="text-2xl font-bold text-white mb-2">Zero Active Transmissions</h3>
+        <p class="text-gray-300 mb-8 max-w-md mx-auto">Neural database indicates no orders. Initiate the first sequence
+            to begin laundry optimization.</p>
+        <a href="{{ url_for('orders.create_order') }}"
+            class="btn-purple-glow text-white px-8 py-3.5 rounded-2xl font-bold shadow-lg transition-all hover:-translate-y-1 inline-flex items-center gap-2">
+            <i class="fa-solid fa-plus"></i> Initialize Sequence
+        </a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

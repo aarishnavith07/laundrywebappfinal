@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+    <!-- Header Section (Dashboard Style) -->
+    <div class="flex flex-col md:flex-row justify-between items-center mb-16 animate-[slideUp_0.6s_ease-out]">
+        <div class="text-center md:text-left mb-8 md:mb-0">
+            <div
+                class="inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-brand-500/10 border border-brand-500/30 text-white text-xs font-bold tracking-widest uppercase mb-4 shadow-sm">
+                Service Catalog v2.0
+            </div>
+            <h1 class="text-4xl md:text-5xl font-extrabold text-white tracking-tight">Our Services</h1>
+            <p class="text-gray-300 mt-3 text-lg font-medium tracking-wide max-w-2xl">High-fidelity garment care
+                solutions optimized for premium material longevity.</p>
+        </div>
+        <a href="{{ url_for('orders.create_order') }}"
+            class="btn-purple-glow text-white px-10 py-4 rounded-2xl font-bold transition-all duration-300 flex items-center gap-4 transform hover:-translate-y-1 shadow-2xl">
+            <div class="w-7 h-7 bg-white/20 rounded-full flex items-center justify-center">
+                <i class="fa-solid fa-cart-plus text-sm"></i>
+            </div>
+            Begin Procurement
+        </a>
+    </div>
+
+    <!-- Services Section -->
+    <div class="space-y-6">
+        <!-- Wash & Fold -->
+        <div
+            class="glass-card rounded-3xl p-8 hover:-translate-y-1 transition-all duration-300 group border-white/5 relative overflow-hidden animate-[fadeIn_0.6s_ease-out_0.1s_both]">
+            <div class="radial-glow"></div>
+            <div class="flex flex-col md:flex-row items-center gap-8">
+                <div class="flex-shrink-0">
+                    <div
+                        class="w-24 h-24 bg-blue-500/10 rounded-2xl border border-blue-500/20 flex items-center justify-center text-blue-400 text-4xl shadow-[0_0_20px_rgba(59,130,246,0.1)] group-hover:scale-110 transition-transform duration-500">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                </div>
+                <div class="flex-grow text-center md:text-left">
+                    <div class="flex items-center flex-wrap justify-center md:justify-start gap-4 mb-2">
+                        <h3 class="text-2xl font-bold text-white">Wash & Fold</h3>
+                        <span
+                            class="px-3 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-widest bg-blue-500/10 text-blue-400 border border-blue-500/20">Essential
+                            Care</span>
+                    </div>
+                    <p class="text-gray-300 text-lg leading-relaxed max-w-2xl">Perfect for everyday clothes. We sort,
+                        wash with premium detergents, tumble dry, and neatly fold your laundry.</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3 min-w-[200px]">
+                    <div class="flex items-center text-gray-400 text-sm font-semibold">
+                        <i class="fa-solid fa-check text-green-400 mr-2"></i> Separated by Color
+                    </div>
+                    <div class="flex items-center text-gray-400 text-sm font-semibold">
+                        <i class="fa-solid fa-check text-green-400 mr-2"></i> Premium Detergents
+                    </div>
+                    <div class="flex items-center text-gray-400 text-sm font-semibold">
+                        <i class="fa-solid fa-check text-green-400 mr-2"></i> Crisp Fold Finish
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Wash & Iron -->
+        <div
+            class="glass-card rounded-3xl p-8 hover:-translate-y-1 transition-all duration-300 group border-brand-500/30 relative overflow-hidden animate-[fadeIn_0.6s_ease-out_0.2s_both] ring-1 ring-brand-500/20 shadow-brand-500/5">
+            <div class="radial-glow opacity-50"></div>
+            <div class="flex flex-col md:flex-row items-center gap-8">
+                <div class="flex-shrink-0 relative">
+                    <div
+                        class="w-24 h-24 bg-brand-500/10 rounded-2xl border border-brand-500/20 flex items-center justify-center text-brand-400 text-4xl shadow-[0_0_20px_rgba(123,63,228,0.15)] group-hover:scale-110 transition-transform duration-500">
+                        <i class="fa-solid fa-shirt"></i>
+                    </div>
+                    <div
+                        class="absolute -top-3 -right-3 bg-gradient-to-r from-brand-600 to-purple-600 text-white text-[10px] font-black px-3 py-1.5 rounded-full shadow-lg border border-white/10 uppercase tracking-tighter">
+                        POPULAR</div>
+                </div>
+                <div class="flex-grow text-center md:text-left">
+                    <div class="flex items-center flex-wrap justify-center md:justify-start gap-4 mb-2">
+                        <h3 class="text-2xl font-bold text-white">Wash & Iron</h3>
+                        <span
+                            class="px-3 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-widest bg-brand-500/10 text-brand-400 border border-brand-500/20">Professional
+                            Grade</span>
+                    </div>
+                    <p class="text-gray-300 text-lg leading-relaxed max-w-2xl">Crisp and wrinkle-free. The ideal choice
+                        for office wear, formal attire, and high-thread-count bedding.</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3 min-w-[200px]">
+                    <div class="flex items-center text-gray-400 text-sm font-semibold">
+                        <i class="fa-solid fa-check text-green-400 mr-2"></i> Steam Press Finsh
+                    </div>
+                    <div class="flex items-center text-gray-400 text-sm font-semibold">
+                        <i class="fa-solid fa-check text-green-400 mr-2"></i> Hanger Deployment
+                    </div>
+                    <div class="flex items-center text-gray-400 text-sm font-semibold">
+                        <i class="fa-solid fa-check text-green-400 mr-2"></i> Advanced Fabric Care
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dry Cleaning -->
+        <div
+            class="glass-card rounded-3xl p-8 hover:-translate-y-1 transition-all duration-300 group border-white/5 relative overflow-hidden animate-[fadeIn_0.6s_ease-out_0.3s_both]">
+            <div class="radial-glow"></div>
+            <div class="flex flex-col md:flex-row items-center gap-8">
+                <div class="flex-shrink-0">
+                    <div
+                        class="w-24 h-24 bg-purple-500/10 rounded-2xl border border-purple-500/20 flex items-center justify-center text-purple-400 text-4xl shadow-[0_0_20px_rgba(168,85,247,0.1)] group-hover:scale-110 transition-transform duration-500">
+                        <i class="fa-solid fa-vest-patches"></i>
+                    </div>
+                </div>
+                <div class="flex-grow text-center md:text-left">
+                    <div class="flex items-center flex-wrap justify-center md:justify-start gap-4 mb-2">
+                        <h3 class="text-2xl font-bold text-white">Dry Cleaning</h3>
+                        <span
+                            class="px-3 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-widest bg-purple-500/10 text-purple-400 border border-purple-500/20">Delicate
+                            Protocol</span>
+                    </div>
+                    <p class="text-gray-300 text-lg leading-relaxed max-w-2xl">Specialized eco-friendly care for
+                        delicate fabrics like silk, wool, leather, and tailored suits.</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3 min-w-[200px]">
+                    <div class="flex items-center text-gray-400 text-sm font-semibold">
+                        <i class="fa-solid fa-check text-green-400 mr-2"></i> Eco-Solvent Method
+                    </div>
+                    <div class="flex items-center text-gray-400 text-sm font-semibold">
+                        <i class="fa-solid fa-check text-green-400 mr-2"></i> Expert Stain Removal
+                    </div>
+                    <div class="flex items-center text-gray-400 text-sm font-semibold">
+                        <i class="fa-solid fa-check text-green-400 mr-2"></i> Luxury Item Handling
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ready to Book Dashboard Style CTA -->
+    <div class="mt-20 text-center animate-[fadeIn_0.8s_ease-out_0.6s_both]">
+        <div
+            class="glass-card py-16 px-8 rounded-[3rem] border-white/5 max-w-5xl mx-auto shadow-2xl relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-full bg-brand-500/5 -z-10 animate-pulse"></div>
+            <h3 class="text-3xl md:text-4xl font-extrabold text-white mb-6 tracking-tight">Experience Premium Garment
+                Care</h3>
+            <p class="text-gray-300 mb-12 text-xl max-w-2xl mx-auto">Join thousands of customers who trust LaundryLink
+                for their daily and specialized cleaning requirements.</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-8">
+                <a href="{{ url_for('orders.create_order') }}"
+                    class="btn-purple-glow text-white text-xl px-14 py-6 rounded-3xl font-black transition-all duration-300 flex items-center justify-center gap-4">
+                    <span>Book Your First Session</span>
+                    <i class="fa-solid fa-bolt text-white shadow-[0_0_10px_#FFFFFF]"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

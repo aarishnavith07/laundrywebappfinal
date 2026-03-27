@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="flex min-h-[calc(100vh-200px)] flex-col justify-center py-12 sm:px-6 lg:px-8 relative">
+    <div class="sm:mx-auto sm:w-full sm:max-w-md text-center mb-8 relative z-10">
+        <div
+            class="mx-auto h-16 w-16 bg-brand-600/20 border border-brand-500/30 rounded-2xl flex items-center justify-center text-accent-cyan text-3xl shadow-[0_0_20px_rgba(34,211,238,0.2)] mb-6 animate-[fadeIn_0.5s_ease-out]">
+            <i class="fa-solid fa-lock-open"></i>
+        </div>
+        <h2 class="text-center text-4xl font-black text-white tracking-tight">Login to Your Account</h2>
+        <p class="mt-2 text-center text-sm text-gray-400 font-medium tracking-wide">
+            Please enter your details. <a href="{{ url_for('auth.register') }}"
+                class="font-bold text-accent-cyan hover:text-cyan-300 transition-colors">Create an account</a>
+        </p>
+    </div>
+
+    <div class="mt-4 sm:mx-auto sm:w-full sm:max-w-md animate-[slideUp_0.5s_ease-out_0.1s_both] relative z-10">
+        <div class="glass-card py-10 px-8 shadow-2xl rounded-3xl border-white/5 relative overflow-hidden">
+            <div class="radial-glow"></div>
+            <form class="space-y-6" method="POST" action="">
+                {{ form.hidden_tag() }}
+
+                {% if form.errors %}
+                <div class="p-4 bg-red-500/10 border border-red-500/20 rounded-2xl mb-6">
+                    {% for field, errors in form.errors.items() %}
+                    {% for error in errors %}
+                    <p class="text-rose-500 text-[10px] font-black uppercase tracking-widest flex items-center gap-2">
+                        <i class="fa-solid fa-triangle-exclamation"></i> {{ error }}
+                    </p>
+                    {% endfor %}
+                    {% endfor %}
+                </div>
+                {% endif %}
+                <div>
+                    {{ form.email.label(class="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-2") }}
+                    <div class="mt-1 relative group">
+                        <div
+                            class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-500 group-focus-within:text-accent-cyan transition-colors">
+                            <i class="fa-regular fa-envelope"></i>
+                        </div>
+                        <input type="email" name="email" id="email"
+                            class="appearance-none block w-full pl-12 pr-4 py-4 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent sm:text-sm transition-all"
+                            placeholder="user@example.com">
+                    </div>
+                    {% for error in form.email.errors %}
+                    <p
+                        class="text-rose-500 text-[10px] mt-2 font-black uppercase tracking-widest flex items-center gap-2">
+                        <i class="fa-solid fa-triangle-exclamation"></i> {{ error }}
+                    </p>
+                    {% endfor %}
+                </div>
+
+                <div>
+                    {{ form.password.label(class="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-2")
+                    }}
+                    <div class="mt-1 relative group">
+                        <div
+                            class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-500 group-focus-within:text-accent-cyan transition-colors">
+                            <i class="fa-solid fa-fingerprint"></i>
+                        </div>
+                        <input type="password" name="password" id="password"
+                            class="appearance-none block w-full pl-12 pr-4 py-4 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent sm:text-sm transition-all"
+                            placeholder="••••••••">
+                    </div>
+                    {% for error in form.password.errors %}
+                    <p
+                        class="text-rose-500 text-[10px] mt-2 font-black uppercase tracking-widest flex items-center gap-2">
+                        <i class="fa-solid fa-triangle-exclamation"></i> {{ error }}
+                    </p>
+                    {% endfor %}
+                </div>
+
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center">
+                        <input id="remember_me" name="remember_me" type="checkbox"
+                            class="h-4 w-4 bg-white/5 border-white/10 text-brand-600 focus:ring-brand-500 rounded cursor-pointer transition-colors">
+                        <label for="remember_me"
+                            class="ml-2 block text-sm text-gray-400 cursor-pointer select-none">Remember Me</label>
+                    </div>
+
+                    <div class="text-sm">
+                        <a href="#" class="font-semibold text-accent-cyan hover:text-cyan-300 transition-colors">Forgot
+                            Password?</a>
+                    </div>
+                </div>
+
+                <div>
+                    <button type="submit"
+                        class="w-full btn-purple-glow py-4 px-4 rounded-xl text-sm font-bold text-white transition-all transform hover:-translate-y-1 duration-200 shadow-lg shadow-brand-500/20">
+                        Login
+                    </button>
+                </div>
+            </form>
+
+            <div class="mt-8">
+                <div class="relative">
+                    <div class="absolute inset-0 flex items-center">
+                        <div class="w-full border-t border-white/5"></div>
+                    </div>
+                    <div class="relative flex justify-center text-sm">
+                        <span class="px-3 bg-dark-card text-gray-500 font-bold uppercase text-[10px] tracking-widest">Or
+                            login with</span>
+                    </div>
+                </div>
+
+                <div class="mt-6">
+                    <a href="{{ url_for('auth.google_login') }}"
+                        class="w-full inline-flex justify-center items-center gap-3 py-4 px-6 border border-white/5 rounded-2xl bg-white/5 text-sm font-bold text-gray-300 hover:bg-white/10 hover:text-white transition-all transform hover:-translate-y-1 shadow-lg hover:shadow-brand-500/10">
+                        <i class="fa-brands fa-google text-red-500 text-lg"></i>
+                        <span>Continue with Google</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
