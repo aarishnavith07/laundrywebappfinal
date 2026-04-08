@@ -107,10 +107,13 @@
                         <td class="px-8 py-4 font-medium text-slate-800">
                             <div class="flex items-center gap-3">
                                 <div
-                                    class="w-8 h-8 rounded-full bg-gradient-to-br from-brand-100 to-indigo-100 text-brand-600 flex items-center justify-center font-bold text-xs">
-                                    {{ order.customer.name[0] }}
+                                    class="w-8 h-8 rounded-full flex-shrink-0 bg-gradient-to-br from-brand-100 to-indigo-100 text-brand-600 flex items-center justify-center font-bold text-xs">
+                                    {{ order.snapshot_name[0] | upper if order.snapshot_name else order.customer.name[0] | upper }}
                                 </div>
-                                {{ order.customer.name }}
+                                <div class="truncate max-w-[150px]">
+                                    <div class="truncate" title="{{ order.snapshot_name or order.customer.name }}">{{ order.snapshot_name or order.customer.name }}</div>
+                                    <div class="text-[10px] text-slate-500 truncate" title="{{ order.snapshot_email or order.customer.email }}">{{ order.snapshot_email or order.customer.email }}</div>
+                                </div>
                             </div>
                         </td>
                         <td class="px-8 py-4 text-slate-600">{{ order.provider.business_name }}</td>

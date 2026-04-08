@@ -173,14 +173,17 @@
                                 class="font-black text-accent-cyan bg-accent-cyan/10 border border-accent-cyan/20 px-3 py-1.5 rounded-lg text-xs">#{{
                                 order.id }}</span>
                         </td>
-                        <td class="px-6 py-6">
+                        <td class="px-6 py-6" style="max-width: 200px;">
                             <div class="flex items-center gap-3">
                                 <div
-                                    class="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-white font-bold text-xs group-hover:border-accent-cyan/30 transition-colors">
-                                    {{ order.customer.name[0] | upper }}
+                                    class="w-9 h-9 rounded-xl flex-shrink-0 bg-white/5 border border-white/10 flex items-center justify-center text-white font-bold text-xs group-hover:border-accent-cyan/30 transition-colors">
+                                    {{ order.snapshot_name[0] | upper if order.snapshot_name else order.customer.name[0] | upper }}
                                 </div>
-                                <span class="font-bold text-gray-300 group-hover:text-white transition-colors">{{
-                                    order.customer.name }}</span>
+                                <div class="truncate">
+                                    <span class="block font-bold text-gray-300 group-hover:text-white transition-colors truncate" title="{{ order.snapshot_name or order.customer.name }}">{{ order.snapshot_name or order.customer.name }}</span>
+                                    <span class="block text-[10px] text-gray-500 font-medium truncate" title="{{ order.snapshot_email or order.customer.email }}">{{ order.snapshot_email or order.customer.email }}</span>
+                                    <span class="block text-[10px] text-accent-cyan font-bold truncate mt-0.5" title="{{ order.snapshot_address or (order.pickup_address_id|string + ' (ID)') }}"><i class="fa-solid fa-location-dot mr-1"></i>{{ order.snapshot_address or 'Address on file' }}</span>
+                                </div>
                             </div>
                         </td>
                         <td class="px-6 py-6 text-sm text-gray-500 font-medium">

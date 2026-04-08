@@ -40,8 +40,14 @@ def create_order():
             
         # Simplified creation for demo:
         try:
+            pickup_address = Address.query.get(pickup_address_id)
+            address_str = f"{pickup_address.address_line}, {pickup_address.city}, {pickup_address.state} {pickup_address.zip_code}" if pickup_address else ""
+            
             new_order = Order(
                 customer_id=current_user.id,
+                snapshot_name=current_user.name,
+                snapshot_email=current_user.email,
+                snapshot_address=address_str,
                 provider_id=provider_id,
                 pickup_address_id=pickup_address_id,
                 delivery_address_id=delivery_address_id,

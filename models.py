@@ -91,6 +91,11 @@ class Order(db.Model):
     payment_method = db.Column(db.String(50), default='COD')
     payment_status = db.Column(db.String(50), default='Pending')
     
+    # Snapshots for reflecting user data directly in DB
+    snapshot_name = db.Column(db.String(100))
+    snapshot_email = db.Column(db.String(120))
+    snapshot_address = db.Column(db.String(500))
+    
     created_at = db.Column(db.DateTime, default=datetime.now)
     updated_at = db.Column(db.DateTime, default=datetime.now, onupdate=datetime.now)
 
